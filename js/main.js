@@ -425,12 +425,12 @@
     const reels = [
       {
         src: "assets/videos/video09.mp4?v=2",
-        caption: "Chapter I — The moments that stay with me",
+        caption: "Just look at my world😭🫂❤️🧿 meri nanhi si jaan😭❤️🧿",
         hasAudio: false,
       },
       {
         src: "assets/videos/video07.mp4?v=2",
-        caption: "Chapter II — Every laugh, every little light",
+        caption: "My whole world🥺😚🫂❤️🧿",
         hasAudio: false,
       },
     ];
