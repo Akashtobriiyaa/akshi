@@ -438,7 +438,7 @@
     let activeIndex = 0;
     let activeReelHasAudio = Boolean(reels[0].hasAudio);
     activeVideoHasAudio = activeReelHasAudio;
-    let renderMode = "dots";
+    let renderMode = "ascii";
     let canvasTainted = false;
     let userMutedVideo = false;
     let rafId = 0;
@@ -598,7 +598,16 @@
             const rawProgress = Math.min(1, elapsed / ASSEMBLY_DURATION);
             const assembling = rawProgress < 1;
 
+            const isAscii = renderMode === "ascii";
+            const ASCII_CHARS = " .'`^\",:;Il!i~+_-?][}{1)(|\\/*tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
             const maxDotRadius = Math.min(cellW, cellH) * 0.52;
+
+            if (isAscii) {
+              const fontSize = Math.max(4, Math.round(Math.min(cellW * 1.45, cellH * 1.15)));
+              mCtx.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
+              mCtx.textAlign = "center";
+              mCtx.textBaseline = "middle";
+            }
 
             for (let r = 0; r < rows; r++) {
               const baseY = (r + 0.5) * cellH;
@@ -629,10 +638,15 @@
                 const warmBlue = Math.round(188 + 56 * lum);
                 mCtx.fillStyle = `rgba(${shade}, ${shade - 2}, ${warmBlue}, ${alpha.toFixed(3)})`;
 
-                const radius = Math.max(0.6, maxDotRadius * Math.sqrt(lum));
-                mCtx.beginPath();
-                mCtx.arc(drawX, drawY, radius, 0, Math.PI * 2);
-                mCtx.fill();
+                if (isAscii) {
+                  const charIdx = Math.min(ASCII_CHARS.length - 1, Math.floor(lum * ASCII_CHARS.length));
+                  mCtx.fillText(ASCII_CHARS[charIdx], drawX, drawY);
+                } else {
+                  const radius = Math.max(0.6, maxDotRadius * Math.sqrt(lum));
+                  mCtx.beginPath();
+                  mCtx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+                  mCtx.fill();
+                }
               }
             }
           } catch (err) {
@@ -856,7 +870,7 @@
 
     if (assembleBtn) {
       assembleBtn.addEventListener("click", () => {
-        if (renderMode === "original") setMode("dots");
+        if (renderMode === "original") setMode("ascii");
         triggerAssembly();
         if (video.paused) video.play().catch(() => { });
       });
@@ -948,7 +962,7 @@
     syncPlayUI();
     syncAudioUI();
     setLoading(true);
-    setMode("dots");
+    setMode("ascii");
     startVideoWithSound();
 
     return () => {
