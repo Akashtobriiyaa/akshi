@@ -663,6 +663,7 @@
           }
         }
       }
+      if (!isSwitchingReel) updateProgress();
       rafId = requestAnimationFrame(renderMatrixFrame);
     }
     rafId = requestAnimationFrame(renderMatrixFrame);
@@ -743,8 +744,12 @@
       if (!progressFill || !timeReadout) return;
       const dur = video.duration || 0;
       const cur = video.currentTime || 0;
-      progressFill.style.width = `${dur > 0 ? Math.min(100, (cur / dur) * 100) : 0}%`;
-      timeReadout.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+      const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+      progressFill.style.width = `${pct.toFixed(3)}%`;
+      const nextText = `${formatTime(cur)} / ${formatTime(dur)}`;
+      if (timeReadout.textContent !== nextText) {
+        timeReadout.textContent = nextText;
+      }
     }
 
     function startVideoWithSound() {
