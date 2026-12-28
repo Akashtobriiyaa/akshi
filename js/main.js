@@ -468,7 +468,7 @@
     let scatterOffsets = [];
     let assemblyStart = performance.now();
     let pendingAssembly = false;
-    const ASSEMBLY_DURATION = prefersReducedMotion ? 1 : 2100;
+    const ASSEMBLY_DURATION = 2100;
 
     function buildScatterOffsets() {
       const total = cols * rows;
