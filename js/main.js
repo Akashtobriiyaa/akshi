@@ -467,6 +467,7 @@
     let cellH = 0;
     let scatterOffsets = [];
     let assemblyStart = performance.now();
+    let pendingAssembly = false;
     const ASSEMBLY_DURATION = prefersReducedMotion ? 1 : 2100;
 
     function buildScatterOffsets() {
@@ -485,6 +486,7 @@
 
     function triggerAssembly() {
       buildScatterOffsets();
+      pendingAssembly = true;
       assemblyStart = performance.now();
     }
 
@@ -591,6 +593,11 @@
 
             sCtx.drawImage(video, dx, dy, dw, dh);
             const pixels = sCtx.getImageData(0, 0, cols, rows).data;
+
+            if (pendingAssembly) {
+              assemblyStart = now;
+              pendingAssembly = false;
+            }
 
             mCtx.fillStyle = "#040406";
             mCtx.fillRect(0, 0, canvasW, canvasH);
@@ -806,6 +813,7 @@
     video.addEventListener("waiting", () => setLoading(true));
     video.addEventListener("loadeddata", () => {
       isSwitchingReel = false;
+      setLoading(false);
       syncFrameAndCanvas();
     });
     video.addEventListener("canplay", () => {
