@@ -424,12 +424,12 @@
 
     const reels = [
       {
-        src: "assets/videos/video09.mp4",
+        src: "assets/videos/video09.mp4?v=2",
         caption: "Chapter I — The moments that stay with me",
         hasAudio: false,
       },
       {
-        src: "assets/videos/video07.mp4",
+        src: "assets/videos/video07.mp4?v=2",
         caption: "Chapter II — Every laugh, every little light",
         hasAudio: false,
       },
@@ -443,6 +443,7 @@
     let userMutedVideo = false;
     let rafId = 0;
     let disposed = false;
+    let isSwitchingReel = false;
     let errorRetries = 0;
     let retryTimer = 0;
     const MAX_ERROR_RETRIES = 3;
@@ -571,7 +572,7 @@
 
     function renderMatrixFrame(now) {
       if (disposed) return;
-      if (mCtx && !canvasTainted && renderMode !== "original") {
+      if (mCtx && !canvasTainted && renderMode !== "original" && !isSwitchingReel) {
         if (video.readyState >= 2 && video.videoWidth > 0) {
           try {
             sCtx.fillStyle = "#000000";
@@ -774,6 +775,7 @@
     function loadReel(index) {
       clearRetryTimer();
       errorRetries = 0;
+      isSwitchingReel = true;
       activeIndex = index;
       const reel = reels[index];
       activeReelHasAudio = Boolean(reel.hasAudio);
@@ -787,23 +789,35 @@
       setLoading(true);
       setFallback(false);
       syncAudioUI();
-      window.setTimeout(() => {
-        if (disposed) return;
-        video.src = reel.src;
-        video.load();
-        if (frame) frame.classList.remove("is-switching");
-        triggerAssembly();
-        startVideoWithSound();
-      }, 220);
+      if (mCtx) {
+        mCtx.fillStyle = "#040406";
+        mCtx.fillRect(0, 0, canvasW, canvasH);
+      }
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      video.src = reel.src;
+      video.load();
+      if (frame) frame.classList.remove("is-switching");
+      triggerAssembly();
+      startVideoWithSound();
     }
 
     video.addEventListener("waiting", () => setLoading(true));
-    video.addEventListener("canplay", () => setLoading(false));
+    video.addEventListener("loadeddata", () => {
+      isSwitchingReel = false;
+      syncFrameAndCanvas();
+    });
+    video.addEventListener("canplay", () => {
+      isSwitchingReel = false;
+      setLoading(false);
+    });
     video.addEventListener("play", () => {
       syncPlayUI();
       syncSongWithVideo();
     });
     video.addEventListener("playing", () => {
+      isSwitchingReel = false;
       clearRetryTimer();
       errorRetries = 0;
       setLoading(false);
