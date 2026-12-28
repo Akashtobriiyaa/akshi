@@ -682,6 +682,7 @@
     }
 
     function detectAudioTrack() {
+      if (!reels[activeIndex] || !reels[activeIndex].hasAudio) return;
       let detected = null;
       if (video.audioTracks && typeof video.audioTracks.length === "number") {
         detected = video.audioTracks.length > 0;
