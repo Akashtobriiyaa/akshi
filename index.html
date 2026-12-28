@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <title>For Sipoo — A Quiet Prelude</title>
+  <meta name="description" content="A private, cinematic three-page romantic video experience made for Sipoo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
+</head>
+<body>
+  <div class="page-curtain" aria-hidden="true"></div>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-nav">
+    <a class="brand-mark" href="index.html" data-transition>For Sipoo😁😚🫂❤️🧿</a>
+
+    <nav class="chapter-nav" aria-label="Chapters">
+      <a class="chapter-link is-active" href="index.html" aria-current="page" data-transition>
+        <span>01</span><span class="chapter-label">😁❤️</span>
+      </a>
+      <a class="chapter-link" href="page2.html" data-transition>
+        <span>02</span><span class="chapter-label">❤️🧿</span>
+      </a>
+      <a class="chapter-link" href="page3.html" data-transition>
+        <span>03</span><span class="chapter-label">The Letter🥹❤️🧿</span>
+      </a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-pill" id="ambient-toggle" type="button" aria-pressed="false" aria-label="Toggle background song">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span data-label>Music Off</span>
+      </button>
+    </div>
+  </header>
+
+  <audio id="ambient-audio" src="assets/audio/birthday.mp3" autoplay loop preload="auto"></audio>
+
+  <main class="page-shell">
+    <section class="hero-stage" aria-labelledby="hero-title">
+      <div class="hero-halo" aria-hidden="true"></div>
+
+      <p class="eyebrow reveal reveal-delay-1">Chapter I &middot; 😁❤️</p>
+
+      <h1 id="hero-title" class="display-title reveal reveal-delay-2">
+        Hey baby<br />from bottom of my heart this is only for you<br /> <em>mere pyaare bacche🥺🫂❤️</em>.
+      </h1>
+
+      <div class="hairline-divider reveal reveal-delay-3" aria-hidden="true"></div>
+
+      <p class="lead-copy reveal reveal-delay-3">
+        I gathered a few snaps/frames of your eyes 👀❤️🧿, which I could look at endlessly without ever getting tired or even blinking. 🤌🏻❤️🧿
+      </p>
+
+      <div class="hero-cta-wrap reveal reveal-delay-4">
+        <a class="btn-cinema" href="page2.html" data-transition>
+          <span>Chal ab aage dekho,bss phele niche dekhke😁❤️</span>
+          <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="13 6 19 12 13 18"></polyline>
+          </svg>
+        </a>
+        Mera pyara baccha😚🫂❤️</span>
+      </div>
+    </section>
+
+    <footer class="page-footer page-footer--centered reveal reveal-delay-5">
+      <span>Made just for you, Meri pyarriii Bandariya🐒😁🤪❤️</span>
+    </footer>
+  </main>
+
+  <script src="js/main.js?v=15"></script>
+</body>
+</html>

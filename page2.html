@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <title>The Film — For Sipoo</title>
+  <meta name="description" content="A real-time dot matrix video experience created for Sipoo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
+</head>
+<body>
+  <div class="page-curtain" aria-hidden="true"></div>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-nav">
+    <a class="brand-mark" href="index.html" data-transition>For Sipoo😁😚🫂❤️🧿</a>
+
+    <nav class="chapter-nav" aria-label="Chapters">
+      <a class="chapter-link" href="index.html" data-transition>
+        <span>01</span><span class="chapter-label">😁❤️</span>
+      </a>
+      <a class="chapter-link is-active" href="page2.html" aria-current="page" data-transition>
+        <span>02</span><span class="chapter-label">❤️🧿</span>
+      </a>
+      <a class="chapter-link" href="page3.html" data-transition>
+        <span>03</span><span class="chapter-label">The Letter🥹❤️🧿</span>
+      </a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-pill" id="ambient-toggle" type="button" aria-pressed="false" aria-label="Toggle background song">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span data-label>Music Off</span>
+      </button>
+    </div>
+  </header>
+
+  <audio id="ambient-audio" src="assets/audio/birthday.mp3" loop preload="auto"></audio>
+
+  <main class="page-shell">
+    <section class="cinema-stage" aria-labelledby="film-title">
+      <div class="cinema-header reveal reveal-delay-1">
+        <p class="eyebrow">Chapter II &middot; ❤️🧿</p>
+        <h1 id="film-title" class="section-title">Eyes of you<em> Madam jii..👀❤️😚🫀🧿</em></h1>
+        <p class="cinema-caption" id="cinema-caption"> Just look at my world😭🫂❤️🧿 meri nanhi si jaan😭❤️🧿</p>
+      </div>
+
+      <div class="theater-wrap reveal reveal-delay-2">
+        <div class="theater-glow" aria-hidden="true"></div>
+
+        <div class="video-frame matrix-frame" id="video-frame">
+          <!-- Hidden source video driving the real-time matrix canvas -->
+          <video
+            id="feature-video"
+            src="assets/videos/video09.mp4"
+            autoplay
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            aria-label="Romantic video feature for Sipoo"
+          >
+            Your browser does not support HTML5 video playback.
+          </video>
+
+          <!-- Live high-DPI Dot Matrix canvas -->
+          <canvas id="matrix-canvas" class="matrix-canvas" aria-label="Animated dot matrix rendering of the video"></canvas>
+
+          <div class="video-state-overlay" id="video-loading" aria-live="polite">
+            <div class="loader-ring" aria-hidden="true"></div>
+            <span class="overlay-text">Preparing Matrix</span>
+          </div>
+
+          <div class="video-state-overlay" id="video-fallback" aria-live="polite">
+            <p class="overlay-text" id="fallback-message">Tap to play with sound</p>
+            <button class="btn-cinema" id="fallback-action" type="button">Play with Sound</button>
+          </div>
+        </div>
+
+        <div class="player-controls" aria-label="Video playback controls">
+          <div class="progress-track" id="progress-track" role="slider" aria-label="Seek video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="progress-rail">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="controls-group">
+              <button class="ctrl-btn" id="btn-play" type="button" aria-label="Pause video"></button>
+              <button class="ctrl-btn" id="btn-mute" type="button" aria-label="Mute video"></button>
+              <span class="time-readout" id="time-readout">0:00 / 0:00</span>
+            </div>
+
+            <div class="controls-group">
+              <button class="ctrl-btn" id="btn-assemble" type="button" title="Replay particle assembly" aria-label="Replay particle assembly">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </button>
+              <button class="ctrl-btn" id="btn-fullscreen" type="button" aria-label="Fullscreen matrix view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-meta-bar">
+          <div class="mode-switcher" role="tablist" aria-label="Matrix visual mode">
+            <button class="mode-tab is-active" type="button" data-mode="dots" role="tab" aria-selected="true">Dots😁❤️</button>
+            <button class="mode-tab" type="button" data-mode="original" role="tab" aria-selected="false">Original😭❤️🧿</button>
+          </div>
+
+          <div class="reel-switcher" role="tablist" aria-label="Memory chapters">
+            <button class="reel-tab is-active" type="button" role="tab" aria-selected="true">Pheli video😁❤️</button>
+            <button class="reel-tab" type="button" role="tab" aria-selected="false">Or ye dusri wali🤌🏻😁❤️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer reveal reveal-delay-3">
+      <a class="btn-ghost" href="index.html" data-transition>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="11 18 5 12 11 6"></polyline>
+        </svg>
+        <span>😁❤️</span>
+      </a>
+
+      <a class="btn-cinema" href="page3.html" data-transition>
+        <span>Mere dil ki baatain🥺❤️</span>
+        <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="13 6 19 12 13 18"></polyline>
+        </svg>
+      </a>
+    </footer>
+  </main>
+
+  <script src="js/main.js?v=15"></script>
+</body>
+</html>
